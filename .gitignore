@@ -1,0 +1,13 @@
+node_modules/
+models/
+sfx/*.wav
+music/
+videos/*/out/
+videos/*/sheet/
+videos/*/stills/
+videos/*/sheet.jpg
+videos/*/qa.jpg
+videos/*/flicker.png
+videos/*/audio/raw.wav
+videos/*/audio/mix.wav
+characters/_options/

@@ -1,0 +1,12 @@
+{
+  "name": "roblox-story-code",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Blocky R6 story shorts drawn in code with three.js, rendered headless.",
+  "dependencies": {
+    "@fontsource/montserrat": "^5.2.0",
+    "puppeteer": "^24.0.0",
+    "three": "^0.187.0"
+  }
+}
