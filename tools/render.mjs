@@ -3,8 +3,9 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn, execFileSync } from 'node:child_process';
 import puppeteer from 'puppeteer';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const FPS = 30, W = 1080, H = 1920;
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
+const LAND = args.includes('--landscape') || process.env.RBX_LANDSCAPE === '1';
+const FPS = parseInt(opt('fps', process.env.RBX_FPS || '30')), W = LAND ? 1920 : 1080, H = LAND ? 1080 : 1920;
 const MIME = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = http.createServer((q, r) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); });
 await new Promise(ok => server.listen(0, '127.0.0.1', ok)); const PORT = server.address().port;
@@ -35,11 +36,16 @@ try {
   const cfg = { shotsUrl: `/videos/${slug}/shots.js`, words, chars: loadChars(), W: Math.round(W * scale / 2) * 2, H: Math.round(H * scale / 2) * 2, FPS, captions: mode !== 'sheet' && !args.includes('--no-captions'), end: audioEnd + .5, ss: parseFloat(opt('ss', ['final', 'cover', 'still'].includes(mode) ? '1.5' : '1')) };
   const table = await page.evaluate(c => window.setup(c), cfg);
   if (mode === 'cues') { const cues = await page.evaluate(() => window.cues()); fs.writeFileSync(path.join(VD, 'audio', 'cues.json'), JSON.stringify(cues, null, 1)); console.log(`${cues.length} cues, ${table.length} shots, ${cfg.end.toFixed(1)}s`); for (const s of table) console.log(String(s.id).padStart(3), s.t0.toFixed(2), (s.t1 - s.t0).toFixed(2) + 's', s.note); }
+  if (mode === 'audit' || mode === 'cues') { // physical-sense check (clipping, sitting on air, floating)
+    const ids = mode === 'audit' && args[2] && !args[2].startsWith('--') ? args[2].split(',').map(Number) : null;
+    const w = await page.evaluate(i => window.audit(i), ids);
+    console.log(w.length ? `AUDIT: ${w.length} problem(s) - fix before the final render:\n  ` + w.join('\n  ') : 'AUDIT: no clipping / floating / sitting-on-air found');
+  }
   if (mode === 'sheet') { // one mid-frame per shot, labelled, tiled 6 across
     const ids = args[2] && !args[2].startsWith('--') ? args[2].split(',').map(Number) : null, dir = path.join(VD, 'sheet'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); let n = 0;
     for (const s of table) { if (ids && !ids.includes(s.id)) continue; const t = s.t0 + (s.t1 - s.t0) * .6; fs.writeFileSync(path.join(dir, `${String(n++).padStart(3, '0')}.jpg`), await jpg((t, l) => window.renderAt(t, { label: l, q: .8 }), t, `#${s.id} ${t.toFixed(1)}s`)); }
     const cols = Math.min(6, n), rows = Math.ceil(n / cols);
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '1', '-i', path.join(dir, '%03d.jpg'), '-vf', `scale=270:480,tile=${cols}x${rows}:padding=6:color=white`, '-frames:v', '1', '-q:v', '3', path.join(VD, 'sheet.jpg')]);
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '1', '-i', path.join(dir, '%03d.jpg'), '-vf', `scale=${LAND ? '480:270' : '270:480'},tile=${cols}x${rows}:padding=6:color=white`, '-frames:v', '1', '-q:v', '3', path.join(VD, 'sheet.jpg')]);
     console.log(path.join(VD, 'sheet.jpg'), `(${n} shots)`);
   }
   if (mode === 'still') { const dir = path.join(VD, 'stills'); fs.mkdirSync(dir, { recursive: true }); for (const a of args.slice(2).filter(a => !a.startsWith('--') && !isNaN(a))) { const p = path.join(dir, `t${a}.jpg`); fs.writeFileSync(p, await jpg(t => window.renderAt(t), parseFloat(a))); console.log(p); } }

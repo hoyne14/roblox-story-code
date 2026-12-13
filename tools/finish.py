@@ -47,7 +47,7 @@ def main():
     wav = os.path.join(vd, "audio", "mix.wav"); sf.write(wav, mixv, SR)
     out = os.path.join(vd, "out", "final.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out, "-vf", "scale=720:1280", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", os.path.join(vd, "out", "final_phone.mp4")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out, "-vf", "scale=-2:720", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", os.path.join(vd, "out", "final_phone.mp4")], check=True)
     print(out, f"{dur:.1f}s, {len(cues)} sfx cues")
 
 
