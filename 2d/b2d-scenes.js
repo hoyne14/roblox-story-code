@@ -75,6 +75,23 @@
     fg: wrap(() => {}),
   };
 
+  // ---------- ACROSS THE STREET (reverse angle / over-the-shoulder): looking from our sidewalk at the shops opposite ----------
+  // Foreground: our sidewalk (bottom). Road y 690..860 (far lane ~760, near lane ~840) for live traffic. Shops opposite at s 0.34.
+  S.acrossstreet = { title: 'Across the street (reverse angle): shops opposite, far sidewalk, two-lane road, near sidewalk', W: 3400, lanes: { far: 770, near: 852 },
+    sky: (x, sc) => B.sky(x, -1500, sc.W + 1500, SKY[0], 700, 14),
+    far: wrap((x, sc) => { const R = B.rng(71); for (let X = -900; X < sc.W + 900; X += 240 + R() * 150) { const h = 300 + R() * 380, w = 200 + R() * 180, top = 420 - h; B.rect(x, X, top, w, h, ['#c9b8a8', '#b8c4d0', '#d8c8b0'][Math.floor(R() * 3)], 2.5); for (let wy = top + 24; wy < 400; wy += 44) for (let wx = X + 18; wx < X + w - 24; wx += 40) B.window(x, wx, wy, 20, 26, { s: 0.2, muntins: false, lit: R() < 0.45, seed: wx + wy }); } }),
+    mid: wrap((x, sc) => { const s = 0.34, types = ['bakery', 'books', 'coffee', 'pizza', 'diner', 'grocery', 'barber', 'icecream', 'pharmacy', 'laundry']; let X = -600;
+      x.fillStyle = '#d8d0c2'; x.fillRect(-1500, 560, sc.W + 3000, 100);
+      types.forEach((t, i) => { const r = B.shop(x, t, X, 652, { s, seed: i * 5 + 3, w: 6 + (i % 3) * 0.8, stories: 2 + (i % 2), blade: i % 4 === 1, fireEscape: i % 3 === 2 }); X += r.w; });
+      B.rect(x, -1500, 650, sc.W + 3000, 34, '#ddd6ca', 3); for (let xx = -1500; xx < sc.W + 1500; xx += 95) B.line(x, [[xx, 652], [xx - 6, 682]], 1.6, '#a9a295'); B.rect(x, -1500, 684, sc.W + 3000, 8, '#c9c2b6', 2);
+      for (const lx of [150, 1150, 2150, 3150]) B.antiqueLamp(x, lx, 664, { s: 0.36 }); for (const tx of [650, 1650, 2650]) B.tree(x, tx, 664, { s: 0.3, h: 6, seed: tx }); B.bench(x, 900, 664, { s: 0.36 }); B.hydrant(x, 1900, 666, { s: 0.36 }); B.mailbox(x, 2400, 665, { s: 0.36 }); B.newsBoxes(x, 2950, 664, { s: 0.34 });
+      x.fillStyle = '#4d4d55'; x.fillRect(-1500, 692, sc.W + 3000, 172); const R = B.rng(13); for (let i = 0; i < sc.W * 1.5; i++) { x.fillStyle = R() < 0.5 ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.08)'; x.fillRect(-1500 + R() * (sc.W + 3000), 693 + R() * 170, 2, 2); }
+      B.line(x, [[-1500, 700], [sc.W + 1500, 700]], 2.5, '#eeeeea'); B.line(x, [[-1500, 788], [sc.W + 1500, 788]], 3.5, '#f2c23a'); B.line(x, [[-1500, 796], [sc.W + 1500, 796]], 3.5, '#f2c23a'); B.line(x, [[-1500, 856], [sc.W + 1500, 856]], 4, '#eeeeea');
+      for (let k = 0; k < 7; k++) B.soft(x, [[2320 + k * 52, 702], [2348 + k * 52, 702], [2368 + k * 60, 854], [2334 + k * 60, 854]], '#f2f2ee', 0.9);
+      B.rect(x, -1500, 862, sc.W + 3000, 22, '#c9c2b6', 3); x.fillStyle = '#ddd6ca'; x.fillRect(-1500, 884, sc.W + 3000, 700); const vx = sc.W / 2; for (let xx = -1500; xx < sc.W + 1500; xx += 260) B.line(x, [[xx, 884], [vx + (xx - vx) * 1.9, 1400]], 2.5, '#a9a295'); B.line(x, [[-1500, 1010], [sc.W + 1500, 1010]], 2.5, '#a9a295');
+      for (let i = 0; i < sc.W / 25; i++) { x.fillStyle = `rgba(80,70,60,${0.06 + R() * 0.08})`; x.beginPath(); x.arc(-1000 + R() * (sc.W + 2000), 890 + R() * 300, 1.5 + R() * 2.5, 0, 7); x.fill(); } }),
+    fg: wrap(() => {}),
+  };
   B.scenes = S;
   const layers = [['sky', 0.25], ['far', 0.6], ['mid', 1]];
   const off = (sc, pf) => ((typeof W !== 'undefined' ? W : 1920) / 2 - sc.W / 2) * (1 - pf);

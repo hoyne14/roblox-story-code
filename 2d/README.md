@@ -46,6 +46,12 @@ FILM = { dur: 6, cuts: [0, 180],
 - To build your own scene or add an object where a character interacts (a door, a car to lean on, a bench to sit on), call the builders directly on any layer, e.g. `B2D.car(a, 'pickup', 1800, 930, {s: .9})`, `B2D.bench(a, 1500, 930)`, `B2D.shop(x, 'bakery', X, 905, {s: .6})`. Wrap your own drawing in `B2D.begin()` … `B2D.end(x)` so night tint and glows apply.
 - Reverse angles / other views are new compositions from the same parts (nothing is a fixed picture).
 
+## Back view and over-the-shoulder
+
+`b2d-back.js` adds `drawPersonBridgeBack(x, ch, p)`: the Bridge stickman seen from behind (no face, spine and shoulder seams, folded hood on the back, nape shadow, optional hair). `B2D.scenes.acrossstreet` is the reverse angle of Main Street (shops opposite, two-lane road with `lanes.far` / `lanes.near` for live traffic). Example: `example-over-shoulder.js` (big back-view character in the foreground, soft background, passing cars).
+
+![ots](../docs/2d-over-shoulder.jpg)
+
 ## Notes / limits
 
 - Side-on views: the camera pans and zooms; it does not orbit.
