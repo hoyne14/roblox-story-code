@@ -89,3 +89,14 @@ export function curtainWindow(parent, x, y, z, w, h, K, o = {}) { const g = put(
   box(g, w + 0.3, 0.06, 0.2, trim, 0, -h / 2 - 0.06, 0.08); cyl(g, 0.02, 0.02, w + 0.8, '#c9a24a', 0, h / 2 + 0.18, 0.12, { rz: Math.PI / 2, seg: 8 });
   const cm = new THREE.MeshStandardMaterial({ color: o.curtain ?? '#c8452e', roughness: 0.95 }); for (const s of [-1, 1]) { const geo = new THREE.BoxGeometry(0.42, h + 0.35, 0.05, 8, 1, 1), p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + Math.sin(p.getX(i) * 30) * 0.03); geo.computeVertexNormals(); const m = new THREE.Mesh(geo, cm); m.position.set(s * (w / 2 + 0.12), -0.05, 0.12); m.castShadow = m.receiveShadow = true; g.add(m); }
   return g; }
+/** armchair seen from the side on the stage: the person sits facing +x. Near arm (z+) goes to the fg layer so it
+    overlaps the 2D character, everything else to mid. Seat top at 0.46 m. */
+export function armchair(mid, fg, x, z, o = {}) { const f = fabric(o.color ?? '#3f6f9a', 74), legs = mat('#5a3a22');
+  const g = put(mid, G(), x, 0, z), n = put(fg, G(), x, 0, z);
+  box(g, 0.78, 0.3, 0.8, f, 0, 0.25, 0, { r: 0.06 }); box(g, 0.66, 0.12, 0.66, f, 0.03, 0.42, 0, { r: 0.05 }); // base + cushion (top 0.48)
+  box(g, 0.2, 0.62, 0.8, f, -0.32, 0.72, 0, { r: 0.08, rz: -0.12 }); // back
+  box(g, 0.78, 0.26, 0.16, f, 0, 0.56, -0.34, { r: 0.07 }); // far arm
+  box(n, 0.78, 0.26, 0.16, f, 0, 0.56, 0.34, { r: 0.07 }); box(n, 0.8, 0.08, 0.17, f, 0, 0.69, 0.34, { r: 0.04 }); // near arm (fg)
+  for (const sx of [-0.33, 0.33]) for (const sz of [-0.33, 0.33]) cyl(sz > 0 ? n : g, 0.03, 0.022, 0.12, legs, sx, 0.06, sz, { seg: 8 });
+  box(g, 0.34, 0.3, 0.12, mat('#f0b52a', { rough: 0.9 }), -0.18, 0.66, -0.12, { r: 0.05, rz: -0.25 }); // pillow
+  return g; }

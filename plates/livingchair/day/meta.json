@@ -1,0 +1,15 @@
+{
+ "set": "livingchair",
+ "light": "day",
+ "title": "Living room + kitchen, armchair on the stage at x = -1.2 m (seat 0.48 m)",
+ "interior": true,
+ "W": 3840,
+ "H": 1080,
+ "S": 270,
+ "floorY": 930,
+ "d": 6.5,
+ "x0": -7.111111111111111,
+ "x1": 7.111111111111111,
+ "hasFg": true,
+ "aspect": "16:9"
+}

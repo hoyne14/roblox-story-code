@@ -5,4 +5,5 @@ import classroom from './classroom.js';
 import park from './park.js';
 import bedroom from './bedroom.js';
 import living from './living.js';
-export const SETS = { street, school, hallway, classroom, park, bedroom, living };
+import livingchair from './livingchair.js';
+export const SETS = { street, school, hallway, classroom, park, bedroom, living, livingchair };
