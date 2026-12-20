@@ -12,7 +12,13 @@ Test in the người-que-vip engine (Bridge stickmen walking on the street plate
 
 ![bridge test](docs/bridge-test.jpg)
 
-## Sets
+## Also: 2D vector sets
+
+The [`2d/`](2d/README.md) folder has the same kind of detailed US backgrounds drawn as vectors in the Bridge ink look (Main Street with 11 shops, suburb, basketball court, football field, gas station, 12 vehicles), sharp at any zoom, with day / golden / night. See [2d/README.md](2d/README.md).
+
+![2d](docs/2d-scenes-day.jpg)
+
+## Sets (3D)
 
 | set | type | lights | what's in it |
 |---|---|---|---|
