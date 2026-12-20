@@ -1,0 +1,4 @@
+node_modules/
+plates/**/raw/
+*.log
+.DS_Store

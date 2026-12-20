@@ -1,0 +1,15 @@
+{
+  "name": "bridge-3d-sets",
+  "version": "0.1.0",
+  "description": "Detailed 3D US background plates (street, school, park, hallway, classroom, bedroom, living room+kitchen) for Bridge / người-que-vip stickman films. three.js, rendered headless.",
+  "scripts": {
+    "list": "node cli/render.mjs list",
+    "render": "node cli/render.mjs all all",
+    "preview": "node cli/render.mjs all day --preview"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer-core": "^24.43.1",
+    "three": "^0.170.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "set": "school",
+ "light": "day",
+ "title": "School front: brick elementary school, flagpole, yellow school bus, bike rack",
+ "interior": false,
+ "W": 3840,
+ "H": 1080,
+ "S": 270,
+ "floorY": 930,
+ "d": 6.5,
+ "x0": -7.111111111111111,
+ "x1": 7.111111111111111,
+ "hasFg": true,
+ "aspect": "16:9"
+}

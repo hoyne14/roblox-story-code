@@ -1,0 +1,15 @@
+{
+ "set": "classroom",
+ "light": "day",
+ "title": "Elementary classroom: whiteboard, desks in rows, US flag, clock, bookshelves, bulletin board",
+ "interior": true,
+ "W": 3240,
+ "H": 1080,
+ "S": 270,
+ "floorY": 930,
+ "d": 6.5,
+ "x0": -6,
+ "x1": 6,
+ "hasFg": false,
+ "aspect": "16:9"
+}
