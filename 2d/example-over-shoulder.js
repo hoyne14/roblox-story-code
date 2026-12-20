@@ -10,6 +10,6 @@ FILM = { dur: 4, cuts: [0, 120], fadeIn: .25, fadeOut: .3,
     B2D.car(tr, 'pickup', lerp(4200, -900, seg(t, 0.8, 4) ), SC.lanes.near, { s: 0.5, color: '#2f6f5a', flip: true, seed: 4 });
     B2D.end(tr);
     const a = layer('people', cam), p = { x: CX - 470, y: 700, s: 2.25, breath: t * 2, seed: 3, tilt: lerp(0.02, -0.05, ease(seg(t, 1.2, 2.2))) };
-    drawPersonBridgeBack(a, HOODIE_VANG, p);
+    drawPersonBridgeBack(a, Object.assign({}, HOODIE_VANG, { lining: '#26324f' }), p);
     comp([['b2d_sky', 2], ['b2d_far', 2], ['b2d_mid', 1.4], ['traffic', 1.4], ['people', 0]]); },
   plants() { return {}; } };

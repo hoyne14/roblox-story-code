@@ -52,6 +52,10 @@ FILM = { dur: 6, cuts: [0, 180],
 
 ![ots](../docs/2d-over-shoulder.jpg)
 
+Detailed hoodie: `hoodieDetailFront(x, ch, p)` (call after drawing a front-facing hoodie character) and the back view both add raglan seams with stitching, fleece grain, folds, ribbed hem, kangaroo pocket stitching, eyelets + aglets, hood lining (`ch.lining`), centre hood seam and the shadow under the folded hood.
+
+![hoodie](../docs/2d-hoodie-detail.jpg)
+
 ## Notes / limits
 
 - Side-on views: the camera pans and zooms; it does not orbit.
